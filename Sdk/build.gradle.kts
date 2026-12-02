@@ -14,7 +14,7 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         consumerProguardFiles("consumer-rules.pro")
 
-        buildConfigField("String", "SDK_VERSION", "\"2.0.0-beta10\"")
+        buildConfigField("String", "SDK_VERSION", "\"2.0.0-beta11\"")
 
         android.buildFeatures.buildConfig = true
     }
