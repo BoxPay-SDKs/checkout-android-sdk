@@ -1,7 +1,9 @@
 package com.boxpay.checkout.sdk
 
 import android.content.Context
+import android.content.Intent
 import android.view.View
+import androidx.activity.ComponentActivity
 import com.crossplatform.BoxPayActivity
 import com.crossplatform.BoxPayElementsView
 import com.crossplatform.sdk.data.handler.BoxPayElementsHandler
@@ -88,6 +90,25 @@ class BoxPayCheckout(
 
     private fun flag(option: ConfigurationOptions): Boolean =
         configurationOptions?.get(option) == true
+
+
+    companion object {
+        // Call from the Activity's onCreate, as MainActivity does
+        @JvmStatic
+        fun register(activity: ComponentActivity) {
+            BoxPayElementsView.register(activity)
+        }
+
+        // Call from onActivityResult; true means BoxPay handled it
+        @JvmStatic
+        fun handleActivityResult(
+            activity: ComponentActivity,
+            requestCode: Int,
+            resultCode: Int,
+            data: Intent?
+        ): Boolean =
+            BoxPayElementsView.handleActivityResult(activity, requestCode, resultCode, data)
+    }
 }
 
 enum class ConfigurationOptions {
